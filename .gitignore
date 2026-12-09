@@ -1,0 +1,38 @@
+# Exam materials (do not publish)
+*.pdf
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+dist/
+build/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.next/
+coverage/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Local data build (DuckDB file and temporary downloads).
+# Only the summarized snapshots in data/snapshots are committed.
+data/*
+!data/snapshots/

@@ -1,0 +1,21 @@
+{
+  "table": "db1c_od_monthly",
+  "source": "db1c",
+  "sourceUrl": "https://www.bts.gov/topics/airlines-and-airports/origin-and-destination-survey-data-market",
+  "months": [
+    "2025-09-01",
+    "2025-10-01",
+    "2025-11-01",
+    "2025-12-01",
+    "2026-01-01",
+    "2026-02-01",
+    "2026-03-01",
+    "2026-04-01",
+    "2026-05-01",
+    "2026-06-01",
+    "2026-07-01",
+    "2026-08-01"
+  ],
+  "createdAt": "2026-12-08T14:13:54.857Z",
+  "rowCount": 480570
+}

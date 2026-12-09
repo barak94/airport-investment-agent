@@ -1,0 +1,499 @@
+:root {
+  --background: #ffffff;
+  --surface: #f5f6f8;
+  --border: #e3e6eb;
+  --border-strong: #cfd4dc;
+  --text: #1a1f29;
+  --muted: #6b7380;
+  --accent: #1f5fbf;
+  --accent-soft: #e8f0fc;
+  --user-bubble: #eef1f5;
+  --error: #b3261e;
+  --error-soft: #fdf0ef;
+  --column-width: 1200px;
+  --reading-width: 860px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Hebrew', Arial, sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--background);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+/* Layout: header, scrolling conversation, composer at the bottom. */
+
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.column {
+  width: 100%;
+  max-width: var(--column-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+}
+
+.new-chat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--text);
+}
+
+.new-chat:hover:not(:disabled) {
+  background: var(--surface);
+}
+
+.conversation {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.conversation .column {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  min-height: 100%;
+}
+
+/* Empty state */
+
+.empty-state {
+  margin: auto 0;
+  text-align: center;
+}
+
+.empty-state h1 {
+  font-size: 26px;
+  margin: 0 0 8px;
+}
+
+.empty-state p {
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 560px;
+  margin: 0 auto 24px;
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.example {
+  text-align: start;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.example:hover {
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+
+/* Messages */
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.user-row {
+  justify-content: flex-end;
+}
+
+.user-bubble {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: var(--user-bubble);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.agent-row {
+  align-items: flex-start;
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.agent-body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.error-box {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--error-soft);
+  color: var(--error);
+  line-height: 1.5;
+}
+
+.thinking {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 6px;
+  color: var(--muted);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: bounce 1.2s infinite ease-in-out;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes bounce {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+/* Markdown answer */
+
+.markdown {
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  line-height: 1.3;
+  margin: 1.2em 0 0.5em;
+}
+
+.markdown h1 {
+  font-size: 1.3em;
+}
+
+.markdown h2 {
+  font-size: 1.15em;
+}
+
+.markdown h3 {
+  font-size: 1.05em;
+}
+
+.markdown ul,
+.markdown ol {
+  padding-inline-start: 1.4em;
+}
+
+.markdown li {
+  margin: 0.25em 0;
+}
+
+.markdown table {
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.markdown th,
+.markdown td {
+  border-bottom: 1px solid var(--border);
+  padding: 6px 12px;
+  text-align: start;
+}
+
+.markdown th {
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.markdown code {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--surface);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* Composer: text on top, voice group at bottom left, send button at bottom right, all in one box */
+
+.footer {
+  padding-bottom: 14px;
+}
+
+.composer {
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  background: var(--background);
+  padding: 12px 12px 8px 16px;
+  box-shadow: 0 2px 10px rgba(20, 30, 50, 0.06);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.composer:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 2px 14px rgba(31, 95, 191, 0.12);
+}
+
+.composer textarea {
+  display: block;
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  font: inherit;
+  line-height: 1.5;
+  color: var(--text);
+  background: transparent;
+  padding: 0 4px 0 0;
+}
+
+.composer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  direction: ltr;
+}
+
+.voice-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.voice-mic {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+}
+
+.voice-mic:hover:not(:disabled) {
+  background: var(--border);
+}
+
+.voice-mic.listening {
+  background: var(--error);
+  color: white;
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(179, 38, 30, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(179, 38, 30, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(179, 38, 30, 0);
+  }
+}
+
+.voice-languages {
+  display: flex;
+  gap: 2px;
+}
+
+.voice-language {
+  border: none;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.voice-language.selected {
+  background: var(--background);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(20, 30, 50, 0.12);
+}
+
+.voice-language:disabled:not(.selected),
+.voice-mic:disabled {
+  opacity: 0.45;
+}
+
+.voice-status {
+  font-size: 12px;
+  color: var(--error);
+  padding: 0 8px 0 4px;
+}
+
+.send-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  transition: opacity 0.15s;
+}
+
+.send-button:disabled {
+  background: var(--border-strong);
+}
+
+.composer-hint {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.voice-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--error);
+}
+
+@media (max-width: 600px) {
+  .examples {
+    grid-template-columns: 1fr;
+  }
+
+  .user-bubble {
+    max-width: 88%;
+  }
+}
+
+/* Keeps numbers like "78.1% (p69)" on one line; wide tables scroll sideways. */
+.markdown td:not(:first-child) {
+  white-space: nowrap;
+}
+
+/* Right-to-left answers: code stays left to right, and English words or numbers inside a Hebrew line keep their own order. */
+.markdown pre,
+.markdown code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.markdown[dir='rtl'] blockquote {
+  border-inline-start: 3px solid var(--border-strong);
+  margin-inline: 0;
+  padding-inline-start: 12px;
+}
+
+.markdown[dir='rtl'] td,
+.markdown[dir='rtl'] th {
+  text-align: right;
+}
+
+/* The conversation is wide so comparison tables fit without sideways scrolling;
+   running text and the input box stay at a comfortable reading width. */
+.markdown > p,
+.markdown > ul,
+.markdown > ol,
+.markdown > blockquote,
+.markdown > h1,
+.markdown > h2,
+.markdown > h3 {
+  max-width: var(--reading-width);
+}
+
+.footer .column {
+  max-width: calc(var(--reading-width) + 40px);
+}

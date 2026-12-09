@@ -1,0 +1,19 @@
+flowchart LR
+  subgraph Refresh["npm run data:refresh (hours)"]
+    T100A[BTS T-100 airport API]
+    T100S[BTS T-100 Segment file]
+    DB1C[BTS DB1C file, ~2 GB/month]
+    OT[BTS On-Time file]
+    OA[OurAirports CSV]
+    RAW[data/raw<br/>download + unzip<br/>deleted after processing]
+    SUM[DuckDB summarize<br/>monthly per airport / route / O&D]
+  end
+  T100S --> RAW
+  DB1C --> RAW
+  OT --> RAW
+  OA --> RAW
+  T100A --> SUM
+  RAW --> SUM
+  SUM -->|save| SNAP[(data/snapshots<br/>Parquet in git, ~3 MB)]
+  SNAP -->|"npm run data:build (seconds)"| DB[(data/airports.duckdb)]
+  SUM --> DB

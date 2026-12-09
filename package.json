@@ -1,0 +1,47 @@
+{
+  "name": "airport-investment-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI agent that helps investors find US airports where modernization will pay off",
+  "scripts": {
+    "build": "npm run build:web && tsc -p tsconfig.json",
+    "start": "tsx pipeline/main.ts --if-missing && npm run build && node dist/main.js",
+    "data:build": "tsx pipeline/main.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p web/tsconfig.json && tsc -p pipeline/tsconfig.json",
+    "data:query": "tsx pipeline/query.ts",
+    "test": "tsx --test \"src/**/*.spec.ts\"",
+    "build:web": "vite build web",
+    "web:dev": "vite web",
+    "data:refresh": "tsx pipeline/main.ts --refresh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@duckdb/node-api": "^2.0.1-r.1",
+    "@langchain/anthropic": "^1.6.7",
+    "@langchain/core": "^1.5.2",
+    "@langchain/openai": "^1.8.6",
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/platform-express": "^12.6.3",
+    "fast-xml-parser": "^5.12.1",
+    "langchain": "^1.6.10",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

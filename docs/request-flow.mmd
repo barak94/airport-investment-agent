@@ -1,0 +1,13 @@
+flowchart TD
+  UI[1. React chat UI] -->|POST /chat| CHAT[2. ChatModule<br/>adds session history]
+  CHAT --> AGENT[3. LangChain agent<br/>LLM + system prompt]
+  AGENT -->|tool calls| TOOLS[4. Tools, code, no LLM<br/>find_airports, get_airport_metrics,<br/>rank_airports, analyze_route_demand,<br/>check_live_status, custom_analysis]
+  TOOLS --> METRICS[5a. MetricsService + ScoringModule]
+  METRICS --> VIEW[(airport_profile view<br/>DuckDB)]
+  TOOLS --> EXT[5b. ExternalApisModule]
+  EXT --> FAA[FAA NAS Status<br/>5-min cache]
+  EXT --> IEM[IEM ASOS<br/>on demand, cached]
+  METRICS -.->|results + reasons| AGENT
+  EXT -.->|context| AGENT
+  AGENT -.->|6. answer| UI
+

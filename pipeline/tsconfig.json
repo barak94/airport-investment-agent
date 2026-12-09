@@ -1,0 +1,16 @@
+{
+  // The data pipeline is separate from the server: it only writes data/airports.duckdb
+  // and data/snapshots. It runs with tsx, so this config is only used for type checking.
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["./**/*.ts"]
+}

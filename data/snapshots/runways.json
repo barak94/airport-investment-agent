@@ -1,0 +1,8 @@
+{
+  "table": "runways",
+  "source": "ourairports",
+  "sourceUrl": "https://davidmegginson.github.io/ourairports-data/runways.csv",
+  "months": [],
+  "createdAt": "2026-12-07T19:51:40.585Z",
+  "rowCount": 3441
+}

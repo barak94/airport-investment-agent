@@ -1,0 +1,12 @@
+import { Module } from '@nestjs/common';
+import { AgentModule } from '../agent/agent.module';
+import { ChatController } from './chat.controller';
+import { ChatService } from './chat.service';
+
+// The HTTP entry point: POST /chat, with conversation history per session.
+@Module({
+  imports: [AgentModule],
+  controllers: [ChatController],
+  providers: [ChatService],
+})
+export class ChatModule {}
