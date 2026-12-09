@@ -4,7 +4,7 @@ An AI agent that helps investors find US airports where modernization will pay o
 
 ## Setup
 
-Requires Node.js 20 or newer.
+Requires Node.js 22.12 or newer.
 
 ```bash
 npm install
