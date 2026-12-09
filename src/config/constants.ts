@@ -18,7 +18,7 @@ function resolveFromRoot(filePath: string): string {
   return absolutePath;
 }
 
-const databaseFile = process.env.DUCKDB_PATH ?? 'data/dev.duckdb';
+const databaseFile = process.env.DUCKDB_PATH ?? 'data/airports.duckdb';
 const cacheDatabaseFile = process.env.CACHE_DB_PATH ?? 'data/cache.duckdb';
 
 export const appConfig = {

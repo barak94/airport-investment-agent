@@ -60,7 +60,8 @@ npm start
 ```
 
 - **LLM:** Anthropic or OpenAI, picked in `.env`. With both keys set, Anthropic is used unless `LLM_PROVIDER=openai`. `LLM_MODEL` overrides the default model. Without any key the server stops at startup with a clear message.
-- **Database:** the server only reads `DUCKDB_PATH` (default `data/dev.duckdb`), in read-only mode, so it never blocks the data build. While a build is running, copy `data/airports.duckdb` (and its `.wal` file) to `data/dev.duckdb`; otherwise point `DUCKDB_PATH` at `data/airports.duckdb`.
+- **Database:** the server reads `DUCKDB_PATH` (default `data/airports.duckdb`, built by `npm run data:build`) in read-only mode. To rebuild the data while the server runs, copy `data/airports.duckdb` (and its `.wal` file) to `data/dev.duckdb` and set `DUCKDB_PATH=data/dev.duckdb`.
+- **Port:** `PORT` in `.env` (default 3000). If 3000 is busy, change it; the UI link and the curl example below then use that port.
 - **Weather cache:** IFR shares from IEM ASOS are downloaded on first use and cached in `CACHE_DB_PATH` (default `data/cache.duckdb`).
 
 ## Chat UI

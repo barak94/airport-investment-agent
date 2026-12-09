@@ -210,7 +210,7 @@ Rule: use an API wherever one exists; download official files only where none do
 - **Scheduling:** an orchestrator (e.g. Airflow) runs the monthly refresh with retries, resume of large downloads and failure alerts; no snapshots in git.
 - **Snapshots:** each run is versioned; each agent answer is stored with its snapshot version.
 - **App data:** users, conversations, saved analyses and audit log in Postgres; Redis for active sessions; SSO auth.
-- **Up-to-date data (paid live APIs):** BTS stays as the free, audited baseline; these replace the 3-4 month lag:
+- **Up-to-date data (paid live APIs):** BTS stays as the free, audited baseline; these replace the 3-4 month lag. The exam uses only free public sources; these APIs need paid accounts, so they are listed for production only.
 
 | Need | Live API (paid or account) |
 |---|---|
@@ -261,3 +261,21 @@ Single source of truth: the formulas, weights, thresholds and business definitio
 7. **Answer format:** section 6.
 8. **Coverage, follow-ups, language:** what we answer fully, partly or not at all; "what about X?" and "without Y"; English by default, or the user's language.
 
+## 10. Key tradeoffs
+
+- **Snapshots vs live downloads:** the build runs offline in a second and is reproducible; the history is frozen at Aug 2026, so answers state the "as of" month (§7).
+- **Proxies vs ground truth:** Need measures capacity pressure (growth, load factor, delays, taxi-out), not revenue, ROI or terminal/gate capacity, which have no public data (§1).
+- **Percentiles vs absolute values:** robust to outliers and comparable across metrics, but mostly size-independent, so a small fast-growing airport can outrank a large hub; weights are a parameter the analyst can change.
+- **Deterministic code vs LLM flexibility:** the same question gives the same numbers, and they are tested; questions the tools don't cover go to `custom_analysis`, which is labelled and never scored.
+- **Generic tools vs one tool per question:** 6 tools that combine for any question, at the cost of more planning steps for the LLM (§8).
+- **Domestic O&D only (DB1C):** unmet demand excludes international traffic.
+- **In-memory chat history:** simple, lost on restart.
+
+## 11. Where and how AI is used
+
+- **Model:** Claude (default) or OpenAI, in a LangChain tool-calling agent, at most 25 steps.
+- **The LLM does:** understand the question and resolve places ("LA" → LAX), choose tools and parameters (including weights in follow-ups), and write the answer from the reasons the code computed.
+- **The LLM also writes:** an "AI interpretation" part (labelled, general knowledge marked) and `custom_analysis` SQL (sandboxed, read-only, marked `llm_derived`).
+- **The LLM never does:** compute a metric, Need, Feasibility, the Congestion Index or a ranking. All of these are in code with unit tests, and `rank_airports` reads values from the DB, not from the model.
+- **Guardrails:** the prompt's weights and thresholds are generated from the code constants; when the data and general knowledge conflict, the data wins.
+- **Non-deterministic:** wording, tool choice, place resolution and custom SQL. The numbers themselves are deterministic.
